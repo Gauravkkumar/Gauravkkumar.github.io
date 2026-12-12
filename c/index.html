@@ -56,25 +56,28 @@
     nonogram: ['🖼️ Nonogram', time], blocks: ['🧩 Block Fit', function (s) { return s + ' pts'; }]
   };
   var LEVELS = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+  // Word games can be in another language (the app's WordLang); the friend gets the same words.
+  var WORD_LANGS = { es: 'Español', pt: 'Português', id: 'Bahasa Indonesia' };
 
   var q = new URLSearchParams(location.search);
-  var g = q.get('g'), d = q.get('d'), s = q.get('s'), t = q.get('t');
+  var g = q.get('g'), d = q.get('d'), s = q.get('s'), t = q.get('t'), l = q.get('l');
   var whole = function (v, max) { return v !== null && /^\d{1,10}$/.test(v) && Number(v) <= max; };
   var valid = Object.prototype.hasOwnProperty.call(GAMES, g) && Object.prototype.hasOwnProperty.call(LEVELS, d) && whole(s, 4294967295);
   var android = /Android/i.test(navigator.userAgent);
   var go = document.getElementById('go');
   var note = document.getElementById('note');
+  var lang = (g === 'guess' || g === 'words') && Object.prototype.hasOwnProperty.call(WORD_LANGS, l) ? l : null;
   go.href = PLAY;
 
   if (valid) {
-    document.getElementById('game').textContent = GAMES[g][0] + ' · ' + LEVELS[d];
+    document.getElementById('game').textContent = GAMES[g][0] + ' · ' + LEVELS[d] + (lang ? ' · ' + WORD_LANGS[lang] : '');
     if (whole(t, 1000000)) {
       document.getElementById('target').innerHTML = 'Score to beat: <b></b>';
       document.querySelector('#target b').textContent = GAMES[g][1](Number(t));
     }
     if (android) {
       // Opens the app on this puzzle; without the app, Android goes to Google Play instead.
-      var path = 'play/' + g + '?difficulty=' + d + '&seed=' + s + (whole(t, 1000000) ? '&vs=' + t : '');
+      var path = 'play/' + g + '?difficulty=' + d + '&seed=' + s + (whole(t, 1000000) ? '&vs=' + t : '') + (lang ? '&l=' + lang : '');
       go.href = 'intent://' + path + '#Intent;scheme=sharpwit;package=' + PACKAGE + ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
       go.textContent = 'Accept the challenge';
       note.innerHTML = 'New to Sharpwit? The button takes you to Google Play. After installing, come back and tap it again to play this puzzle.';
@@ -82,7 +85,7 @@
       note.textContent = 'Sharpwit is an Android app. Open this link on your Android phone to play the challenge.';
     }
   } else {
-    document.getElementById('target').textContent = 'Ten quick brain games, a daily challenge and streaks.';
+    document.getElementById('target').textContent = 'Twelve quick brain games, a daily challenge and streaks.';
   }
 </script>
 </body>
