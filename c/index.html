@@ -53,7 +53,8 @@
     memory: ['🃏 Memory Match', unit('move', 'moves')], math: ['➗ Quick Math', unit('correct', 'correct')],
     sudoku: ['🔢 Mini Sudoku', time], sudoku9: ['9️⃣ Sudoku', time], guess: ['🔠 Word Guess', unit('guess', 'guesses')],
     sort: ['🧪 Color Sort', unit('move', 'moves')], merge: ['🔶 2048', function (s) { return s.toLocaleString() + ' pts'; }],
-    nonogram: ['🖼️ Nonogram', time], cross: ['🧮 Number Cross', time], blocks: ['🧩 Block Fit', function (s) { return s + ' pts'; }]
+    nonogram: ['🖼️ Nonogram', time], cross: ['🧮 Number Cross', time],
+    arrows: ['↗️ Arrows', time], crowns: ['👑 Crowns', time], blocks: ['🧩 Block Fit', function (s) { return s + ' pts'; }]
   };
   var LEVELS = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
   // Word games can be in another language (the app's WordLang); the friend gets the same words.
@@ -85,7 +86,7 @@
       note.textContent = 'Sharpwit is an Android app. Open this link on your Android phone to play the challenge.';
     }
   } else {
-    document.getElementById('target').textContent = 'Twelve quick brain games, a daily challenge and streaks.';
+    document.getElementById('target').textContent = 'Fourteen quick brain games, daily puzzles and streaks.';
   }
 </script>
 </body>
